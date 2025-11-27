@@ -1,0 +1,526 @@
+@import "tailwindcss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: 'Outfit', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f9fafb;
+  color: #111827;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark body {
+  background-color: #111827;
+  color: #f9fafb;
+}
+
+/* Keep existing animations below */
+
+/* Custom Animations */
+@keyframes slideInFromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pageExit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.animate-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.slide-in-from-top {
+  animation: slideInFromTop 0.3s ease-out;
+}
+
+.slide-in-from-bottom {
+  animation: slideInFromBottom 0.3s ease-out;
+}
+
+.page-enter {
+  animation: pageEnter 0.4s ease-out;
+  padding-bottom: 9rem;
+}
+
+.page-exit {
+  animation: pageExit 0.3s ease-in;
+}
+
+@layer components {
+  .hover\:scale-102:hover {
+    transform: scale(1.02);
+  }
+}
+
+/* Fallback helper classes in case Tailwind custom colors are not processed yet */
+:root {
+  --color-primary: #3b82f6;
+  /* blue-500 */
+  --color-secondary: #10b981;
+  /* emerald-500 */
+}
+
+.text-primary {
+  color: var(--color-primary) !important;
+}
+
+.bg-primary {
+  background-color: var(--color-primary) !important;
+}
+
+.hover\:bg-primary:hover {
+  background-color: var(--color-primary) !important;
+}
+
+.text-secondary {
+  color: var(--color-secondary) !important;
+}
+
+.bg-secondary {
+  background-color: var(--color-secondary) !important;
+}
+
+/* Card component baseline */
+.card {
+  background: #ffffff;
+  border-radius: 0.75rem;
+  /* 12px */
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+}
+
+.card-body {
+  padding: 1rem;
+}
+
+.card-img {
+  width: 100%;
+  height: 10rem;
+  object-fit: cover;
+  display: block;
+}
+
+/* Primary button */
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.75rem;
+  display: inline-block;
+  font-weight: 600;
+  text-align: center;
+}
+
+.btn-primary:hover {
+  background: color-mix(in srgb, var(--color-primary) 85%, black 15%);
+}
+
+/* Hero helper */
+.hero {
+  border-radius: 0.75rem;
+  padding: 2rem;
+  background-image: linear-gradient(90deg,
+      rgba(59, 130, 246, 0.95),
+      rgba(16, 185, 129, 0.95));
+  color: white;
+}
+
+/* Image placeholder */
+.img-placeholder {
+  background: linear-gradient(90deg, #f3f4f6, #e5e7eb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  height: 100%;
+}
+
+/* iOS Meta Viewport Fix */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+    padding-top: max(0px, env(safe-area-inset-top));
+    padding-bottom: max(0px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Image optimization */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Link styles */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Button reset */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Form elements */
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+input,
+textarea {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 0.25rem;
+}
+
+/* Utility classes */
+.prose {
+  @apply text-gray-700 leading-relaxed;
+}
+
+.prose p {
+  @apply mb-4;
+}
+
+.prose h1 {
+  @apply text-3xl font-bold mb-4;
+}
+
+.prose h2 {
+  @apply text-2xl font-bold mb-3;
+}
+
+.prose h3 {
+  @apply text-xl font-bold mb-2;
+}
+
+.prose strong {
+  @apply font-bold;
+}
+
+.prose em {
+  @apply italic;
+}
+
+.prose ul,
+.prose ol {
+  @apply ml-6 mb-4;
+}
+
+.prose li {
+  @apply mb-2;
+}
+
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mainHeader {
+  height: 70px;
+  padding: 15px;
+}
+
+.mainNavigation {
+  border-radius: 20px 20px 0 0;
+  background: #eee;
+  padding-top: 20px;
+}
+
+.mainProject {
+  background: #0b66c2;
+}
+
+.navigationIcon {
+  box-shadow: 0 0 40px 5px rgb(0 0 0 / 8%);
+}
+
+.mainpageSwiper {
+  background: #eee;
+  padding-top: 30px;
+  margin-top: -3px;
+}
+
+.homepageTravelPhoto {
+  padding: 5px;
+  border-radius: 18px;
+}
+
+.homepageTravelDescription {
+  padding-bottom: 10px;
+}
+
+.itemsSpacing {
+  padding: 12px;
+}
+
+.mainTitle {
+  color: #0b66c2;
+  padding-left: 15px;
+  margin-bottom: 20px;
+}
+
+.seeAllButton {
+  background: #0b66c2;
+  padding: 5px;
+  font-size: 12px;
+  color: #fff !important;
+  border-radius: 5px;
+  margin-right: 15px;
+  margin-bottom: 20px;
+}
+
+.custom-swiper .swiper-pagination-bullets {
+  bottom: 0px !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.custom-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background-color: #0b66c2;
+  opacity: 0.3;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.custom-swiper .swiper-pagination-bullet-active {
+  width: 22px;
+  /* Uzun görünüm */
+  height: 8px;
+  border-radius: 10px;
+  /* Kapsül görünüm */
+  background-color: #0b66c2;
+  opacity: 1;
+}
+
+.headerSearchInput {
+  margin: 10px;
+}
+
+.main-color {
+  background-color: #0b66c2;
+}
+
+.searchHeader {
+  padding: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.searchInputModal {
+  margin: 12px;
+}
+
+.searchBadge {
+  background: #eee;
+  padding: 5px;
+  margin: 4px;
+}
+
+.text-primary {
+  color: #0b66c2;
+}
+
+.foodsCard {
+  padding: 15px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.foodsCard img {
+  height: 8rem !important;
+  border-radius: 8px;
+}
+
+.foodsSection {
+  margin: 0 1rem;
+}
+
+.mt-1 {
+  margin-top: 0.25rem;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  /* IE ve Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari */
+}
+
+.sectionSpace {
+  margin: 0 1rem
+}
+
+.newsDecription {
+  padding: 10px;
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}
+
+.digitalSection {
+  padding: 10px;
+  margin: 1rem 0;
+}
+
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+
+.p-2 {
+  padding: 0.5rem;
+}
+
+.p-4 {
+  padding: 1rem;
+}
+
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+.color-0 {
+  color: #000000;
+}
+
+.m-2 {
+  margin: 0.5rem;
+}
+
+.callnow {
+  color: #fff;
+  padding: 5px;
+  display: flex;
+  gap: 8px;
+}
+.p-6 {
+  padding: 1.5rem;
+}
